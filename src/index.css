@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, textarea, select {
+    @apply bg-bg-surface border border-gray-700 rounded-md px-3 py-2 text-gray-100 placeholder-gray-500;
+    @apply focus:outline-none focus:border-accent;
+  }
+  /* native date pickers in dark mode */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.9);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium;
+    @apply min-h-[44px] select-none transition-colors;
+  }
+  .btn-primary {
+    @apply bg-accent text-black hover:bg-accent-hover hover:text-white;
+  }
+  .btn-secondary {
+    @apply bg-bg-elevated text-gray-100 hover:bg-gray-700 border border-gray-700;
+  }
+  .btn-ghost {
+    @apply text-gray-300 hover:text-white hover:bg-bg-elevated;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .card {
+    @apply bg-bg-surface border border-gray-800 rounded-lg;
+  }
+}
